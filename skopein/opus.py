@@ -86,6 +86,7 @@ class Page:
         self.segment_table = []
         self.segment_table = struct.unpack_from(">" + psegments * "B", data, offset=27)
         self.length = 27 + psegments + sum(self.segment_table)
+        self.rawbytes = data[:self.length]
         sbase = 27 + psegments
         for slen in self.segment_table:
             segment = data[sbase: sbase + slen]
